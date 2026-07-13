@@ -1,0 +1,35 @@
+{
+  "description": "Default fixed parameters for the clean publication FLNB-DirSign pipeline. This is not a tuning grid.",
+  "split": {
+    "test_size": 0.2,
+    "validation_size": 0.0,
+    "seed": 42
+  },
+  "partition": {
+    "n_clients": 8,
+    "mode": "random",
+    "dirichlet_alpha": 0.7,
+    "min_client_size": 10
+  },
+  "binning": {
+    "metric": "balanced_variance_gm",
+    "n_unique_threshold": 30,
+    "n_width_candidates": 8,
+    "max_bins": 128,
+    "min_samples_per_bin_rate": 0.005,
+    "min_samples_per_bin_abs": 5
+  },
+  "hashing": {
+    "algorithm": "sha256",
+    "n_hash_features": 1024
+  },
+  "naive_bayes": {
+    "alpha": 0.01
+  },
+  "dirsign": {
+    "eta": 0.05,
+    "max_rounds": 50,
+    "convergence_threshold": 1e-6,
+    "delta": 1e-12
+  }
+}

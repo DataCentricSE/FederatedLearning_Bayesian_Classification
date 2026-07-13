@@ -1,0 +1,50 @@
+{
+  "dataset": {
+    "name": "credit_score",
+    "path": "data/credit_score.csv",
+    "target_col": "Credit_Score",
+    "client_id_col": "Customer_ID",
+    "drop_cols": ["ID", "Name", "SSN", "Monthly_Inhand_Salary"]
+  },
+  "split": {
+    "test_size": 0.2,
+    "validation_size": 0.2,
+    "random_state": 42,
+    "stratify": true
+  },
+  "partition": {
+    "n_clients": 8,
+    "mode": "dirichlet",
+    "dirichlet_alpha": 0.5,
+    "min_client_size": 10,
+    "random_state": 42
+  },
+  "binning": {
+    "metric": "balanced_variance_gm",
+    "n_unique_threshold": 200,
+    "num_rounds": 5,
+    "n_width_candidates": 8,
+    "range_lower": -1000000.0,
+    "range_upper": 1000000.0,
+    "max_bins": 50000,
+    "min_samples_per_bin_rate": 0.005,
+    "min_samples_per_bin_abs": 5,
+    "zoom_factor": 0.5
+  },
+  "hashing": {
+    "n_hash_features": 50000,
+    "algorithm": "sha256"
+  },
+  "nb": {
+    "alpha": 0.01,
+    "force_alpha": true
+  },
+  "dirsign": {
+    "eta": 0.05,
+    "max_rounds": 50,
+    "convergence_threshold": 0.000001,
+    "delta": 1e-12
+  },
+  "aggregation": "dirsign",
+  "seed": 42
+}

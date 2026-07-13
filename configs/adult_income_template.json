@@ -1,0 +1,35 @@
+{
+  "dataset": {
+    "name": "adult_income",
+    "path": "data/adult_income.csv",
+    "target_col": "income",
+    "client_id_col": null,
+    "drop_cols": []
+  },
+  "partition": {
+    "n_clients": 8,
+    "mode": "dirichlet",
+    "dirichlet_alpha": 0.5,
+    "min_client_size": 10,
+    "random_state": 42
+  },
+  "binning": {
+    "metric": "balanced_variance_gm",
+    "n_unique_threshold": 30,
+    "num_rounds": 5,
+    "n_width_candidates": 8,
+    "range_lower": -1000000.0,
+    "range_upper": 1000000.0,
+    "max_bins": 50000
+  },
+  "hashing": {
+    "n_hash_features": 50000,
+    "algorithm": "sha256"
+  },
+  "nb": {
+    "alpha": 0.01,
+    "force_alpha": true
+  },
+  "aggregation": "dirsign",
+  "seed": 42
+}

@@ -1,0 +1,27 @@
+{
+  "adult_income": {
+    "target_col": "income",
+    "source": "https://archive.ics.uci.edu/dataset/2/adult",
+    "expected_rows": 48842,
+    "download_command": "PYTHONPATH=src python experiments/exp_02_download_datasets.py --dataset adult_income"
+  },
+  "breast_cancer": {
+    "target_col": "target",
+    "source": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
+    "expected_rows": 569,
+    "download_command": "PYTHONPATH=src python experiments/exp_02_download_datasets.py --dataset breast_cancer"
+  },
+  "credit_score": {
+    "target_col": "Credit_Score",
+    "source": "https://www.kaggle.com/datasets/parisrohan/credit-score-classification",
+    "expected_rows": 100000,
+    "requires_kaggle": true,
+    "download_command": "PYTHONPATH=src python experiments/exp_02_download_datasets.py --dataset credit_score --include-kaggle"
+  },
+  "cover_type": {
+    "target_col": "Cover_Type",
+    "source": "https://archive.ics.uci.edu/dataset/31/covertype",
+    "expected_rows": 581012,
+    "download_command": "PYTHONPATH=src python experiments/exp_02_download_datasets.py --dataset cover_type"
+  }
+}
